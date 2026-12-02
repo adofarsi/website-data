@@ -18,12 +18,12 @@
    "Picozzi D",
    "Tsamados M"
   ],
-  "title": "A finite–discrete element framework for regional sea-ice fragmentation and collapse",
-  "publisher": "Manuscript in preparation",
-  "year": null,
-  "pdf": "",
-  "doi": "",
-  "type": "in_preparation"
+  "title": "A finite-discrete element framework for sea-ice fragmentation and floe dynamics",
+  "publisher": "Under submission to Nature Computational Science",
+  "year": 2026,
+  "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/a_finite-discrete_element_framework_for_sea-ice_fragmentation_and_floe_dynamics.pdf?raw=true",
+  "doi": "https://doi.org/10.48550/arXiv.2612.00463",
+  "type": "preprint"
  },
  {
   "id": 24,
