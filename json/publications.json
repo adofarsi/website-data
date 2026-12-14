@@ -57,12 +57,13 @@
    "Farsi A",
    "Paganini A"
   ],
-  "title": "Shape Optimisation of Nonlinear Naghdi Shells on Discrete Geometries",
-  "publisher": "Computers & Structures (under review)",
-  "year": 2026,
-  "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/shape_optimisation_of_nonlinear_naghdi_shells_on_discrete_geometries.pdf?raw=true",
-  "doi": "https://doi.org/10.48550/arXiv.2608.10342",
-  "type": "preprint"
+  "title": "Shape optimisation of nonlinear Naghdi shells on discrete geometries",
+  "publisher": "Computers & Structures, 335, 108581 (published online December 2026)",
+  "year": 2027,
+  "pdf": "https://www.sciencedirect.com/science/article/pii/S0045794926004852/pdf",
+  "doi": "https://doi.org/10.1016/j.compstruc.2026.108581",
+  "type": "journal",
+  "author_version": "https://arxiv.org/pdf/2608.10342v2"
  },
  {
   "id": 21,
@@ -71,10 +72,10 @@
    "Bouziani N",
    "Ham DA"
   ],
-  "title": "Missing Physics Discovery through Fully Differentiable Finite Element-Based Machine Learning",
-  "publisher": "Scientific Reports",
+  "title": "Missing physics discovery through fully differentiable finite element-based machine learning",
+  "publisher": "Scientific Reports, 16, 35267",
   "year": 2026,
-  "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/missing_physics_discovery_through_fully_differentiable_finite_element-based_machine_learning.pdf?raw=true",
+  "pdf": "https://www.nature.com/articles/s41598-026-65125-z.pdf",
   "doi": "https://doi.org/10.1038/s41598-026-65125-z",
   "type": "journal"
  },
@@ -86,7 +87,7 @@
    "Brantut N"
   ],
   "title": "Permeability Development During Fault Growth and Slip in Granite",
-  "publisher": "Journal of Geophysical Research: Solid Earth",
+  "publisher": "Journal of Geophysical Research: Solid Earth, 129, e2024JB029057",
   "year": 2024,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/permeability_development_during_fault_growth_and_slip_in_granite.pdf?raw=true",
   "doi": "https://doi.org/10.1029/2024JB029057",
@@ -100,7 +101,7 @@
    "Farsi A"
   ],
   "title": "Differentiable programming across the PDE and Machine Learning barrier",
-  "publisher": "Arxiv",
+  "publisher": "arXiv:2409.06085",
   "year": 2024,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/differentiable_programming_across_the_pde_and_machine_learning_barrier.pdf?raw=true",
   "doi": "https://doi.org/10.48550/arXiv.2409.06085",
@@ -127,11 +128,11 @@
    "Xiang J",
    "Latham JP",
    "Carlsson M",
-   "Stitt EH",
+   "Stitt H",
    "Marigo M"
   ],
   "title": "Packing simulations of complex-shaped rigid particles using FDEM: An application to catalyst pellets",
-  "publisher": "Powder Technology",
+  "publisher": "Powder Technology, 380, 443–461",
   "year": 2021,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/packing_simulations_of_complex-shaped_rigid_particles_using_fdem_an_application_to_catalyst_pellets.pdf?raw=true",
   "doi": "https://doi.org/10.1016/j.powtec.2020.11.010",
@@ -148,7 +149,7 @@
    "Marigo M"
   ],
   "title": "Strength and fragmentation behaviour of complex-shaped catalyst pellets: A numerical and experimental study",
-  "publisher": "Chemical Engineering Science",
+  "publisher": "Chemical Engineering Science, 213, 115409",
   "year": 2020,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/strength_and_fragmentation_behaviour_of_complex-shaped_catalyst_pellets_a_numerical_and_experimental_study.pdf?raw=true",
   "doi": "https://doi.org/10.1016/j.ces.2019.115409",
@@ -159,11 +160,12 @@
   "authors": [
    "Farsi A",
    "Bedi A",
-   "Latham JP"
+   "Latham JP",
+   "Bowers K"
   ],
-  "title": "Simulation of fracture propagation in fibre-reinforced concrete using FDEM: An application to tunnel linings",
-  "publisher": "Computational Particle Mechanics",
-  "year": 2019,
+  "title": "Simulation of fracture propagation in fibre-reinforced concrete using FDEM: an application to tunnel linings",
+  "publisher": "Computational Particle Mechanics, 7, 961–974",
+  "year": 2020,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/simulation_of_fracture_propagation_in_fibre-reinforced_concrete_using_fdem_an_application_to_tunnel_linings.pdf?raw=true",
   "doi": "https://doi.org/10.1007/s40571-019-00305-5",
   "type": "journal"
@@ -178,8 +180,8 @@
    "Karantzoulis N"
   ],
   "title": "A class of particulate problems suited to FDEM requiring accurate simulation of shape effects in packed granular structures",
-  "publisher": "Computational Particle Mechanics",
-  "year": 2019,
+  "publisher": "Computational Particle Mechanics, 7, 975–986",
+  "year": 2020,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/a_class_of_particulate_problems_suited_to_fdem_requiring_accurate_simulation_of_shape_effects_in_packed_granular_structures.pdf?raw=true",
   "doi": "https://doi.org/10.1007/s40571-019-00294-5",
   "type": "journal"
@@ -194,7 +196,7 @@
    "Bakker RR"
   ],
   "title": "Numerical modelling of the influence of in-situ stress, rock strength and hole-profile geometry on the stability of Radial Water Jet Drill (RJD) boreholes",
-  "publisher": "American Rock Mechanics Association",
+  "publisher": "American Rock Mechanics Association, ARMA 19–1951",
   "year": 2019,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/numerical_modelling_of_the_influence_of_in-situ_stress_rock_strength_and_hole-profile_geometry_on_the_stability_of_radial_water_jet_drill_(rjd)_boreholes.pdf?raw=true",
   "doi": "https://onepetro.org/ARMAUSRMS/proceedings-pdf/ARMA19/All-ARMA19/ARMA-2019-1951/1133338/arma-2019-1951.pdf",
@@ -239,7 +241,7 @@
    "Bowers K"
   ],
   "title": "Simulation of fracture propagation in fibre-reinforced sprayed concrete lined tunnels using FEMDEM",
-  "publisher": "Institution of Civil Engineers- Research and Development Enabling Fund Report",
+  "publisher": "Institution of Civil Engineers, Research and Development Enabling Fund report",
   "year": 2018,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/simulation_of_fracture_propagation_in_fibre-reinforced_sprayed_concrete_lined_tunnels_using_femdem.pdf?raw=true",
   "doi": "",
@@ -251,13 +253,12 @@
    "Farsi A",
    "Xiang J",
    "Latham JP",
-   "Pullen AD",
    "Carlsson M",
    "Stitt EH",
    "Marigo M"
   ],
   "title": "Does shape matter? FEMDEM estimations of strength and post failure behaviour of catalyst supports",
-  "publisher": "5th International Conference on Particle-based Methods",
+  "publisher": "5th International Conference on Particle-based Methods, 90–98",
   "year": 2017,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/does_shape_matter_femdem_estimations_of_strength_and_post_failure_behaviour_of_catalyst_supports.pdf?raw=true",
   "doi": "",
@@ -287,7 +288,7 @@
    "Marigo M"
   ],
   "title": "Full deflection profile calculation and Young's modulus optimisation for engineered high performance materials",
-  "publisher": "Scientific Reports",
+  "publisher": "Scientific Reports, 7, 46190",
   "year": 2017,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/full_deflection_profile_calculation_and_youngs_modulus_optimisation_for_engineered_high_performance_materials.pdf?raw=true",
   "doi": "https://doi.org/10.1038/srep46190",
@@ -304,7 +305,7 @@
    "Marigo M"
   ],
   "title": "Simulation and characterisation of packed columns for cylindrical catalyst supports and other complex-shaped bodies",
-  "publisher": "7th International Conference on Discrete Element Methods",
+  "publisher": "Proceedings of the 7th International Conference on Discrete Element Methods, 397–406",
   "year": 2016,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/simulation_and_characterisation_of_packed_columns_for_cylindrical_catalyst_supports_and_other_complex-shaped_bodies.pdf?raw=true",
   "doi": "https://doi.org/10.1007/978-981-10-1926-5_42",
@@ -317,7 +318,7 @@
    "Xiang J",
    "Farsi A"
   ],
-  "title": "Accurate modelling of particle shape effects in packed granular structures: a class of particulate problems solved by FEMDEM",
+  "title": "Accurate modelling of particle shape effects in packed granular structures: a class of FEMDEM-suited particulate problems",
   "publisher": "7th International Conference on Discrete Element Methods",
   "year": 2016,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/accurate_modelling_of_particle_shape_effects_in_packed_granular_structures_a_class_of_femdem-suited_particulate_problems.pdf?raw=true",
@@ -332,7 +333,7 @@
    "Farsi A"
   ],
   "title": "Algorithms and capabilities of Solidity to simulate interactions and packing of complex shapes",
-  "publisher": "Proceedings of the 7th International Conference on Discrete Element Methods",
+  "publisher": "Proceedings of the 7th International Conference on Discrete Element Methods, 139–149",
   "year": 2016,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/algorithms_and_capabilities_of_solidityto_simulate_interactions_and_packing_of_complex_shapes.pdf?raw=true",
   "doi": "https://doi.org/10.1007/978-981-10-1926-5_16",
@@ -350,7 +351,7 @@
    "Marigo M"
   ],
   "title": "An application of the finite-discrete element method in the simulation of ceramic breakage: Methodology for a validation study for alumina specimens",
-  "publisher": "4th International Conference on Particle-based Methods",
+  "publisher": "4th International Conference on Particle-based Methods, 921–932",
   "year": 2015,
   "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/an_application_of_the_finite-discrete_element_method_in_the_simulation_of_ceramic_breakage_methodology_for_a_validation_study_for_alumina_specimens.pdf?raw=true",
   "doi": "",

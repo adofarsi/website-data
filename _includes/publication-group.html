@@ -13,7 +13,8 @@
         {% if pdfpath contains "http" %}(<a href="{{ pdfpath }}">pdf</a>)
         {% else %}(<a href="{{ pdfpath | relative_url }}">pdf</a>){% endif %}
       {% endif %}
-      {% if pub.doi and pub.doi != "" %}(<a href="{{ pub.doi }}">doi</a>){% endif %}
+      {% if pub.doi and pub.doi != "" %}(<a href="{{ pub.doi }}">{% if pub.doi contains "doi.org/" %}doi{% else %}record{% endif %}</a>){% endif %}
+      {% if pub.author_version and pub.author_version != "" %}(<a href="{{ pub.author_version }}">author version</a>){% endif %}
     </span>
   </li>
   {% endfor %}

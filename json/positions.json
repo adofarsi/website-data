@@ -17,7 +17,7 @@
         "subject": "PDE-Constrained Shape Optimisation",
         "start_date": "March 2026",
         "end_date": "July 2026",
-        "description": "Funded by the University of Leicester Impact Development Fund, in collaboration with Dr Alberto Paganini. Extended the open-source shape optimisation software Fireshape with industrially relevant shell and plate mechanics test cases within the Firedrake finite element framework. The work resulted in a first-author manuscript under review at Computers & Structures."
+        "description": "Funded by the University of Leicester Impact Development Fund, in collaboration with Dr Alberto Paganini. Extended the open-source shape optimisation software Fireshape with industrially relevant shell and plate mechanics test cases within the Firedrake finite element framework. The work led to my first-author paper with Alberto Paganini on nonlinear Naghdi shells, published online in Computers & Structures in December 2026."
     },
     {
         "organisation": "University College London",
@@ -37,7 +37,7 @@
         "subject": "Machine Learning for Fluid Flow in Rock Faults",
         "start_date": "January 2023",
         "end_date": "June 2024",
-        "description": "Developed a digital twin of Westerly granite samples using an adjoint-based machine-learning framework to study the evolution of fluid transport properties and heterogeneity during fault development. Presented this research in talks at the American Geophysical Union (AGU) and European Geosciences Union (EGU) conferences. Resulted in one published journal article and a further manuscript in preparation for submission."
+        "description": "Developed a digital twin of Westerly granite samples using an adjoint-based machine-learning framework to study the evolution of fluid transport properties and heterogeneity during fault development. Presented this research in talks at the American Geophysical Union (AGU) and European Geosciences Union (EGU) conferences. This work led to a journal article and a subsequent first-author preprint on fault permeability."
     },
     {
         "organisation": "Imperial College London",
