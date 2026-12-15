@@ -1,5 +1,16 @@
 [
   {
+    "id": 40,
+    "name": "British Antarctic Survey (BAS)",
+    "contribution": "Invited seminar",
+    "title": "",
+    "topic": "Coupling machine learning with Firedrake and modelling Arctic sea-ice fragmentation and floe dynamics",
+    "link": "https://www.bas.ac.uk/",
+    "location": "Cambridge, United Kingdom",
+    "date": "21 January 2027",
+    "type": "invitation"
+  },
+  {
     "id": 39,
     "name": "Mechanics and Materials Seminar Series",
     "contribution": "Invited seminar",
