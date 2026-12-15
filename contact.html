@@ -19,7 +19,8 @@ description: >-
   </header>
 
   <form class="contact-form" action="https://form.adofarsi.com/contact.php"
-    method="post" accept-charset="UTF-8" data-contact-form>
+    method="post" accept-charset="UTF-8" data-contact-form
+    data-turnstile-key="0x4AAAAAAGxLIlUTvnP30Z6L">
     <div class="contact-field">
       <label for="contact-name">Name</label>
       <input id="contact-name" name="name" type="text" autocomplete="name"
@@ -45,10 +46,11 @@ description: >-
         autocomplete="off">
     </div>
 
+    <noscript>Sending a message requires JavaScript for the spam check. You can also use the profile links above.</noscript>
     <button class="contact-submit" type="submit">Send message</button>
     <p class="contact-status" role="status" aria-live="polite" tabindex="-1"
       data-contact-status hidden></p>
   </form>
 </article>
 
-<script src="{{ '/assets/js/contact-form.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/contact-form.js' | relative_url }}?v=turnstile1" defer></script>
