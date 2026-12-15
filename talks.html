@@ -32,8 +32,13 @@ description: >-
       <span class="ref-body">
         {{ t.name }}.
         <em>{% if t.location != "" %}{{ t.location }} {% endif %}({{ t.date }})</em>.
-        {{ t.contribution | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if t.title != "" %}:
-        {% if t.link != "" %}<a href="{{ t.link }}">&ldquo;{{ t.title }}&rdquo;</a>{% else %}&ldquo;{{ t.title }}&rdquo;{% endif %}{% endif %}.
+        {% if t.session %}
+          {{ t.contribution | escape }}{% if t.topic %} on {{ t.topic | escape }}{% endif %}.
+          <a href="{{ t.link | escape }}">{{ t.session | escape }}</a>.
+        {% else %}
+          {{ t.contribution | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if t.title != "" %}:
+          {% if t.link != "" %}<a href="{{ t.link }}">&ldquo;{{ t.title }}&rdquo;</a>{% else %}&ldquo;{{ t.title }}&rdquo;{% endif %}{% endif %}.
+        {% endif %}
       </span>
     </li>
     {% endfor %}
