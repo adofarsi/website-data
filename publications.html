@@ -21,11 +21,27 @@ description: >-
   <header>
     <h1>Publications</h1>
   </header>
-  {% assign manuscripts = site.data.publications | where: "type", "in_preparation" %}
+  {% assign submissions = "" | split: "" %}
+  {% assign manuscripts = "" | split: "" %}
+  {% assign dated = "" | split: "" %}
+  {% assign review_states = "under submission|submitted|submitted for review|submitted for peer review|with editor|in review|under review|in peer review|under peer review|in revision|under revision|revise and resubmit|revision submitted|resubmitted" | split: "|" %}
+  {% for pub in site.data.publications %}
+    {% comment %}The publisher field ends in the journal status, e.g. (submitted for peer review).{% endcomment %}
+    {% assign status = pub.publisher | split: "(" | last | remove: ")" | strip | downcase | replace: "-", " " %}
+    {% if pub.type == "in_preparation" %}
+      {% assign manuscripts = manuscripts | push: pub %}
+    {% elsif review_states contains status %}
+      {% assign submissions = submissions | push: pub %}
+    {% else %}
+      {% assign dated = dated | push: pub %}
+    {% endif %}
+  {% endfor %}
+  {% if submissions.size > 0 %}
+    {% include publication-group.html heading="Under submission" entries=submissions %}
+  {% endif %}
   {% if manuscripts.size > 0 %}
     {% include publication-group.html heading="In preparation" entries=manuscripts %}
   {% endif %}
-  {% assign dated = site.data.publications | where_exp: "pub", "pub.type != 'in_preparation'" %}
   {% assign years = dated | group_by: "year" | sort: "name" | reverse %}
   {% for group in years %}
     {% include publication-group.html heading=group.name entries=group.items %}
