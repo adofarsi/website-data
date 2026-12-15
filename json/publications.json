@@ -58,12 +58,11 @@
    "Paganini A"
   ],
   "title": "Shape optimisation of nonlinear Naghdi shells on discrete geometries",
-  "publisher": "Computers & Structures, 335, 108581 (published online December 2026)",
+  "publisher": "Computers & Structures, 335, 108581",
   "year": 2027,
-  "pdf": "https://www.sciencedirect.com/science/article/pii/S0045794926004852/pdf",
+  "pdf": "https://github.com/adofarsi/website-data/blob/main/pdf/shape_optimisation_of_nonlinear_naghdi_shells_on_discrete_geometries.pdf?raw=true",
   "doi": "https://doi.org/10.1016/j.compstruc.2026.108581",
-  "type": "journal",
-  "author_version": "https://arxiv.org/pdf/2608.10342v2"
+  "type": "journal"
  },
  {
   "id": 21,
