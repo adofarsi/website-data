@@ -46,7 +46,7 @@ description: >-
         {% endif %}
         <em>{% if t.location != "" %}{{ t.location }} {% endif %}({{ t.date }}{% if t.time_utc %}, {{ t.time_utc }} GMT{% endif %})</em>.
         {% if t.session or t.topic %}
-          {{ t.contribution | escape }}{% if t.topic %} on {{ t.topic | escape }}{% endif %}.
+          {{ t.contribution | escape }}{% if t.topic %}: {{ t.topic | escape }}{% endif %}.
           {% if t.session %}<a href="{{ t.link | escape }}">{{ t.session | escape }}</a>.{% endif %}
         {% else %}
           {{ t.contribution | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if t.title != "" %}:
