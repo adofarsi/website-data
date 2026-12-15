@@ -22,11 +22,17 @@ description: >-
   <header>
     <h1>Talks</h1>
   </header>
+  {% assign today = site.time | date: "%Y-%m-%d" %}
   {% assign groups = site.data.dissemination | group_by_exp: "t", "t.date | split: ' ' | last" %}
   {% for g in groups %}
   <h2 class="year-h">{{ g.name }}</h2>
   <ul class="ref-list">
     {% for t in g.items %}
+    {% comment %}Use the opening day for dates such as 7–9 April 2027 and 19-24 July 2026.{% endcomment %}
+    {% assign parts = t.date | split: " " %}
+    {% assign day = parts[0] | replace: "–", "-" | split: "-" | first | plus: 0 %}
+    {% capture opening %}{{ day }} {{ parts[1] }} {{ parts[2] }}{% endcapture %}
+    {% assign start_date = opening | date: "%Y-%m-%d" %}
     <li class="ref">
       <span class="ref-id">[{{ t.id }}]</span>
       <span class="ref-body">
@@ -39,6 +45,7 @@ description: >-
           {{ t.contribution | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if t.title != "" %}:
           {% if t.link != "" %}<a href="{{ t.link }}">&ldquo;{{ t.title }}&rdquo;</a>{% else %}&ldquo;{{ t.title }}&rdquo;{% endif %}{% endif %}.
         {% endif %}
+        {% if start_date > today %}<em data-upcoming-until="{{ start_date }}">(upcoming)</em>{% endif %}
       </span>
     </li>
     {% endfor %}
@@ -47,4 +54,14 @@ description: >-
 </article>
 </div>
 
+<script>
+  // A static page can outlive the event date. Refresh the labels on each visit.
+  (function () {
+    var now = new Date();
+    document.querySelectorAll("[data-upcoming-until]").forEach(function (label) {
+      var start = new Date(label.dataset.upcomingUntil + "T00:00:00");
+      if (now >= start) label.remove();
+    });
+  })();
+</script>
 <script src="{{ '/assets/js/section-navigation.js' | relative_url }}"></script>
