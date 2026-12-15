@@ -36,15 +36,20 @@ description: >-
       {% assign dated = dated | push: pub %}
     {% endif %}
   {% endfor %}
+  {% comment %}Number by display order without changing stable publication IDs.{% endcomment %}
+  {% assign first_number = site.data.publications.size %}
   {% if submissions.size > 0 %}
-    {% include publication-group.html heading="Under submission" entries=submissions %}
+    {% include publication-group.html heading="Under submission" entries=submissions first_number=first_number %}
+    {% assign first_number = first_number | minus: submissions.size %}
   {% endif %}
   {% if manuscripts.size > 0 %}
-    {% include publication-group.html heading="In preparation" entries=manuscripts %}
+    {% include publication-group.html heading="In preparation" entries=manuscripts first_number=first_number %}
+    {% assign first_number = first_number | minus: manuscripts.size %}
   {% endif %}
   {% assign years = dated | group_by: "year" | sort: "name" | reverse %}
   {% for group in years %}
-    {% include publication-group.html heading=group.name entries=group.items %}
+    {% include publication-group.html heading=group.name entries=group.items first_number=first_number show_year=true %}
+    {% assign first_number = first_number | minus: group.items.size %}
   {% endfor %}
 </article>
 </div>
