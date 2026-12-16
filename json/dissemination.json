@@ -1,5 +1,16 @@
 [
   {
+    "id": 41,
+    "name": "I-X Centre for AI in Science",
+    "contribution": "Invited seminar",
+    "title": "",
+    "topic": "Discovering missing physics in solid mechanics and heat transport using finite element-based machine learning (FEML)",
+    "link": "https://www.imperial.ac.uk/ix-ai-in-science/",
+    "location": "Imperial College London, United Kingdom",
+    "date": "7 January 2027",
+    "type": "invitation"
+  },
+  {
     "id": 40,
     "name": "British Antarctic Survey (BAS)",
     "contribution": "Invited seminar",
