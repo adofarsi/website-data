@@ -14,14 +14,6 @@
   var overviewLabel = shell.dataset.sectionOverviewLabel;
   var overview = page.querySelector(":scope > header h1");
 
-  if (overviewLabel && overview) headings.push({ heading: overview, label: overviewLabel });
-  page.querySelectorAll(headingSelector).forEach(function (heading) {
-    headings.push({ heading: heading, label: heading.textContent.trim() });
-  });
-
-  if (!headings.length) return;
-
-  var usedIds = new Set();
   function slugify(value) {
     return value.toLowerCase()
       .normalize("NFKD")
@@ -30,33 +22,48 @@
       .replace(/^-|-$/g, "") || "section";
   }
 
-  headings.forEach(function (item) {
-    var base = item.heading.id || slugify(item.label);
-    var id = base;
-    var suffix = 2;
-    while (usedIds.has(id) || (document.getElementById(id) && document.getElementById(id) !== item.heading)) {
-      id = base + "-" + suffix;
-      suffix += 1;
-    }
-    item.heading.id = id;
-    item.heading.classList.add("section-nav-target");
-    usedIds.add(id);
+  function buildLinks() {
+    headings = [];
+    railList.replaceChildren();
+    mobileLinks.replaceChildren();
+    if (overviewLabel && overview) headings.push({ heading: overview, label: overviewLabel });
+    page.querySelectorAll(headingSelector).forEach(function (heading) {
+      headings.push({ heading: heading, label: heading.textContent.trim() });
+    });
 
-    var listItem = document.createElement("li");
-    var link = document.createElement("a");
-    link.href = "#" + id;
-    link.textContent = item.label;
-    listItem.appendChild(link);
-    railList.appendChild(listItem);
-    item.link = link;
+    if (!headings.length) return;
 
-    var mobileLink = document.createElement("a");
-    mobileLink.href = "#" + id;
-    mobileLink.textContent = item.label;
-    mobileLinks.appendChild(mobileLink);
-    item.mobileLink = mobileLink;
-  });
+    var usedIds = new Set();
+    headings.forEach(function (item) {
+      var base = item.heading.id || slugify(item.label);
+      var id = base;
+      var suffix = 2;
+      while (usedIds.has(id) || (document.getElementById(id) && document.getElementById(id) !== item.heading)) {
+        id = base + "-" + suffix;
+        suffix += 1;
+      }
+      item.heading.id = id;
+      item.heading.classList.add("section-nav-target");
+      usedIds.add(id);
 
+      var listItem = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = item.label;
+      listItem.appendChild(link);
+      railList.appendChild(listItem);
+      item.link = link;
+
+      var mobileLink = document.createElement("a");
+      mobileLink.href = "#" + id;
+      mobileLink.textContent = item.label;
+      mobileLinks.appendChild(mobileLink);
+      item.mobileLink = mobileLink;
+    });
+  }
+
+  buildLinks();
+  if (!headings.length) return;
   rail.hidden = false;
   mobileNav.hidden = false;
 
@@ -116,6 +123,13 @@
     ticking = true;
     window.requestAnimationFrame(updateScrollspy);
   }
+
+  page.addEventListener("sectionschange", function () {
+    buildLinks();
+    activeIndex = -1;
+    updateRailLineBounds();
+    updateScrollspy();
+  });
 
   window.addEventListener("scroll", requestScrollspy, { passive: true });
   window.addEventListener("resize", function () {
