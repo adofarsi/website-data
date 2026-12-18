@@ -25,14 +25,13 @@
   },
   {
     "id": 40,
-    "name": "Mechanics and Materials Seminar Series",
+    "name": "I-X Centre for AI in Science",
     "contribution": "Invited seminar",
     "title": "",
-    "topic": "Using finite element-based machine learning (FEML) to infer a constitutive law from a measured force–displacement curve and test its predictions under a different loading path",
-    "link": "https://talks.cam.ac.uk/show/archive/10139",
-    "location": "Department of Engineering, University of Cambridge, United Kingdom",
-    "date": "22 January 2027",
-    "time_utc": "14:00",
+    "topic": "Discovering missing physics in solid mechanics and heat transport using finite element-based machine learning (FEML)",
+    "link": "https://www.imperial.ac.uk/ix-ai-in-science/",
+    "location": "Imperial College London, United Kingdom",
+    "date": "16 February 2027",
     "type": "invitation"
   },
   {
@@ -43,18 +42,19 @@
     "topic": "Coupling machine learning with Firedrake and modelling Arctic sea-ice fragmentation and floe dynamics",
     "link": "https://www.bas.ac.uk/",
     "location": "Cambridge, United Kingdom",
-    "date": "21 January 2027",
+    "date": "4 February 2027",
     "type": "invitation"
   },
   {
     "id": 38,
-    "name": "I-X Centre for AI in Science",
+    "name": "Mechanics and Materials Seminar Series",
     "contribution": "Invited seminar",
     "title": "",
-    "topic": "Discovering missing physics in solid mechanics and heat transport using finite element-based machine learning (FEML)",
-    "link": "https://www.imperial.ac.uk/ix-ai-in-science/",
-    "location": "Imperial College London, United Kingdom",
-    "date": "14 January 2027",
+    "topic": "Using finite element-based machine learning (FEML) to infer a constitutive law from a measured force–displacement curve and test its predictions under a different loading path",
+    "link": "https://talks.cam.ac.uk/show/archive/10139",
+    "location": "Department of Engineering, University of Cambridge, United Kingdom",
+    "date": "22 January 2027",
+    "time_utc": "14:00",
     "type": "invitation"
   },
   {
