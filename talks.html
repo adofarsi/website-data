@@ -22,29 +22,17 @@ description: >-
   <header>
     <h1>Talks</h1>
   </header>
-  {% assign now_utc = site.time | date: "%Y-%m-%dT%H:%M:%SZ" %}
-  {% comment %}Talks are stored in reverse chronological order, with future dates first.{% endcomment %}
+  {% comment %}The static build is a fallback. The browser checks the UK date even on cached pages.{% endcomment %}
+  {% assign today = site.time | date: "%Y-%m-%d" %}
+  {% assign upcoming = "" %}
+  {% assign past = "" %}
   {% for t in site.data.dissemination %}
-    {% comment %}Use the opening day for dates such as 7–9 April 2027 and 19-24 July 2026.{% endcomment %}
     {% assign parts = t.date | split: " " %}
-    {% assign day = parts[0] | replace: "–", "-" | split: "-" | first | plus: 0 %}
-    {% capture opening %}{{ day }} {{ parts[1] }} {{ parts[2] }}{% endcapture %}
-    {% assign start_date = opening | date: "%Y-%m-%d" %}
-    {% if t.time_utc %}
-      {% capture start_date %}{{ start_date }}T{{ t.time_utc }}:00Z{% endcapture %}
-    {% endif %}
-    {% assign section = parts[2] %}
-    {% if start_date > now_utc %}
-      {% assign section = "Upcoming" %}
-    {% endif %}
-
-    {% if section != previous_section %}
-      {% unless forloop.first %}</ul>{% endunless %}
-      <h2 class="year-h" id="{{ section | downcase }}">{{ section }}</h2>
-      <ul class="ref-list">
-      {% assign previous_section = section %}
-    {% endif %}
-    <li class="ref"{% if section == "Upcoming" %} data-start="{{ start_date }}"{% endif %}>
+    {% assign last_day = parts[0] | replace: "–", "-" | split: "-" | last | plus: 0 %}
+    {% capture closing %}{{ last_day }} {{ parts[1] }} {{ parts[2] }}{% endcapture %}
+    {% assign end_date = closing | date: "%Y-%m-%d" %}
+    {% capture row %}
+    <li class="ref" data-end="{{ end_date }}" data-order="{{ t.id }}">
       <span class="ref-id">[{{ t.id }}]</span>
       <span class="ref-body">
         {% if t.link != "" and t.title == "" and t.session == nil %}
@@ -62,42 +50,89 @@ description: >-
         {% endif %}
       </span>
     </li>
-    {% if forloop.last %}</ul>{% endif %}
+    {% endcapture %}
+    {% if end_date >= today %}
+      {% assign upcoming = upcoming | append: row %}
+    {% else %}
+      {% if parts[2] != previous_year %}
+        {% capture past %}{{ past }}
+          {% if previous_year %}</ul>{% endif %}
+          <h2 class="year-h" id="{{ parts[2] }}">{{ parts[2] }}</h2>
+          <ul class="ref-list">
+        {% endcapture %}
+        {% assign previous_year = parts[2] %}
+      {% endif %}
+      {% assign past = past | append: row %}
+    {% endif %}
   {% endfor %}
+  {% if upcoming != "" %}
+    <h2 class="year-h" id="upcoming">Upcoming</h2>
+    <ul class="ref-list">{{ upcoming }}</ul>
+  {% endif %}
+  {% if past != "" %}{{ past }}</ul>{% endif %}
 </article>
 </div>
 
 <script>
-  // Refresh a cached build before the section navigation reads the headings.
   (function () {
-    var heading = document.getElementById("upcoming");
-    if (!heading) return;
+    var page = document.querySelector(".section-nav-page");
+    var talks = Array.from(page.querySelectorAll("li[data-end]"));
+    // An overlapping conference can end after a more recent seminar.
+    talks.sort(function (a, b) { return b.dataset.order - a.dataset.order; });
+    var calendar = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit"
+    });
+    var timer;
+    var lastChecked;
+    function refresh() {
+      var date = {};
+      calendar.formatToParts(new Date()).forEach(function (part) { date[part.type] = part.value; });
+      var today = date.year + "-" + date.month + "-" + date.day;
+      if (today === lastChecked) return;
+      lastChecked = today;
+      var upcoming = talks.filter(function (talk) { return talk.dataset.end >= today; });
+      var current = page.querySelectorAll("#upcoming + ul > li");
+      if (current.length !== upcoming.length) {
+        var groups = new Map();
+        if (upcoming.length) groups.set("Upcoming", upcoming);
+        talks.forEach(function (talk) {
+          if (talk.dataset.end >= today) return;
+          var year = talk.dataset.end.slice(0, 4);
+          if (!groups.has(year)) groups.set(year, []);
+          groups.get(year).push(talk);
+        });
 
-    var upcoming = heading.nextElementSibling;
-    var now = new Date();
-    // Move the earliest talks first so each year stays in descending order.
-    while (upcoming.lastElementChild) {
-      var talk = upcoming.lastElementChild;
-      var start = talk.dataset.start;
-      if (now < new Date(start.includes("T") ? start : start + "T00:00:00")) break;
-
-      var year = start.slice(0, 4);
-      var yearHeading = upcoming.nextElementSibling;
-      if (!yearHeading || yearHeading.id !== year) {
-        yearHeading = document.createElement("h2");
-        yearHeading.className = "year-h";
-        yearHeading.id = year;
-        yearHeading.textContent = year;
-        var list = document.createElement("ul");
-        list.className = "ref-list";
-        upcoming.after(yearHeading, list);
+        page.querySelectorAll(".year-h, .ref-list").forEach(function (node) { node.remove(); });
+        groups.forEach(function (entries, title) {
+          var heading = document.createElement("h2");
+          heading.className = "year-h";
+          heading.id = title.toLowerCase();
+          heading.textContent = title;
+          var list = document.createElement("ul");
+          list.className = "ref-list";
+          entries.forEach(function (talk) { list.appendChild(talk); });
+          page.append(heading, list);
+        });
+        page.dispatchEvent(new Event("sectionschange"));
       }
-      yearHeading.nextElementSibling.prepend(talk);
+
+      page.querySelectorAll(".ref-id").forEach(function (label, index) {
+        label.textContent = "[" + (talks.length - index) + "]";
+      });
+      // Check at 23:00 UTC in summer and 00:00 UTC in winter.
+      clearTimeout(timer);
+      if (upcoming.length) {
+        var midnight = Date.parse(today + "T00:00:00Z") + 86400000;
+        var summer = midnight - 3600000;
+        if (calendar.format(summer) === calendar.format(midnight)) midnight = summer;
+        timer = setTimeout(refresh, Math.max(1, midnight - Date.now()));
+      }
     }
-    if (!upcoming.childElementCount) {
-      heading.remove();
-      upcoming.remove();
-    }
+    refresh();
+    window.addEventListener("pageshow", refresh);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refresh();
+    });
   })();
 </script>
 <script src="{{ '/assets/js/section-navigation.js' | relative_url }}"></script>
